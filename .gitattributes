@@ -1,0 +1,11 @@
+# 统一按文本处理，源码在 Windows/Linux 上都能正常 diff
+* text=auto
+
+*.cs    text
+*.java  text
+*.ps1   text
+*.md    text
+*.png   binary
+*.ico   binary
+*.apk   binary
+*.exe   binary

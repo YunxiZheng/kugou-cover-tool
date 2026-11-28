@@ -1,0 +1,22 @@
+﻿# 编译产物
+*.idsig
+dist/
+windows/bin/
+windows/obj/
+android/build/
+android/out/
+android/gen/
+
+# 运行时输出
+输出/
+
+# 签名密钥（不要提交）
+*.keystore
+*.jks
+
+# 系统/编辑器
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
+*.user
