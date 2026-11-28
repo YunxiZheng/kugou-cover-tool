@@ -25,7 +25,10 @@ jobs:
         shell: pwsh
         run: |
           $exe = Get-Item dist/*.exe
-          Write-Host ("产物: {0}  {1:N1} KB" -f $exe.Name, ($exe.Length / 1KB))
+          $hash = (Get-FileHash $exe.FullName -Algorithm SHA256).Hash
+          $msg = "Windows: {0}  {1:N0} 字节  SHA256={2}" -f $exe.Name, $exe.Length, $hash
+          Write-Host $msg
+          $msg | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
           if ($exe.Length -lt 20000) { throw 'exe 体积异常，可能编译失败' }
 
       - uses: actions/upload-artifact@v4
@@ -74,9 +77,23 @@ jobs:
 
       - name: 校验产物
         run: |
+          set -e
           ls -lh dist/
           test -f dist/kugou-cover.apk
-          "$(stat -c%s dist/kugou-cover.apk)" | awk '{ if ($1 < 20000) exit 1 }'
+          SIZE=$(stat -c%s dist/kugou-cover.apk)
+          SHA=$(sha256sum dist/kugou-cover.apk | cut -d' ' -f1)
+          BADGING=$("$ANDROID_SDK_ROOT/build-tools/34.0.0/aapt2" dump badging dist/kugou-cover.apk | head -1)
+          echo "APK: $SIZE 字节  SHA256=$SHA"
+          echo "$BADGING"
+          "$ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner" verify --print-certs dist/kugou-cover.apk | head -2
+          {
+            echo "Android: kugou-cover.apk  $SIZE 字节"
+            echo "SHA256=$SHA"
+            echo '```'
+            echo "$BADGING"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$SIZE" -lt 20000 ]; then echo "apk 体积异常"; exit 1; fi
 
       - uses: actions/upload-artifact@v4
         with:
