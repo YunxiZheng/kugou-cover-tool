@@ -21,8 +21,8 @@ Windows 版：
 
 | 平台 | 文件 | 说明 |
 |---|---|---|
-| Windows 10/11 | `酷狗封面.exe` | 免安装，双击运行 |
-| Android 5.0+ | `酷狗封面.apk` | 自签名，需允许"安装未知来源应用" |
+| Windows 10/11 | [kugou-cover.exe](https://github.com/YunXiZheng/kugou-cover-tool/releases/download/v1.0.0/kugou-cover.exe) | 免安装，双击运行 |
+| Android 5.0+ | [kugou-cover.apk](https://github.com/YunXiZheng/kugou-cover-tool/releases/download/v1.0.0/kugou-cover.apk) | 自签名，需允许「安装未知来源应用」 |
 
 ## 从源码运行
 
@@ -36,7 +36,7 @@ git clone https://github.com/YunXiZheng/kugou-cover-tool.git
 
 ### Windows
 
-1. 双击 `酷狗封面.exe`
+1. 双击 `kugou-cover.exe`（下载后可自由改名，不影响使用）
 2. 粘贴酷狗分享链接，**一行一个，可一次粘贴多条**
 3. 勾选尺寸（4096 高清 / 1000 标准）
 4. 选择保存位置（默认是程序旁的 `输出`）
@@ -138,6 +138,9 @@ kugou-cover-tool/
 
 **保存时提示没有写入权限**
 换一个保存目录。某些受系统保护或被安全软件接管的目录会拒绝写入。
+
+**Windows 提示"Windows 已保护你的电脑"**
+exe 未做代码签名，SmartScreen 会拦一次。点「更多信息」→「仍要运行」即可。
 
 **APK 装不上**
 部分手机管家会拦截自签名应用，需要手动允许；小米/华为可临时关闭"纯净模式"。
