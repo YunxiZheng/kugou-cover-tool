@@ -1,0 +1,35 @@
+name: 功能建议
+description: 想要的新功能、体验改进
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 想要什么
+      description: 一句话说清楚希望增加或改变什么
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: 使用场景
+      description: 什么情况下会用到，现在的做法哪里不方便
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 涉及的平台
+      options:
+        - Windows
+        - Android
+        - 两者都要
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充说明
+      description: 参考图、其他工具的做法都可以贴在这里

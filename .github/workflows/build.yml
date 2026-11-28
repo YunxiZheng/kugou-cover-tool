@@ -1,0 +1,89 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows exe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 编译 Windows 版
+        shell: pwsh
+        run: ./windows/build.ps1
+
+      - name: 校验产物
+        shell: pwsh
+        run: |
+          $exe = Get-Item dist/*.exe
+          Write-Host ("产物: {0}  {1:N1} KB" -f $exe.Name, ($exe.Length / 1KB))
+          if ($exe.Length -lt 20000) { throw 'exe 体积异常，可能编译失败' }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: dist/*.exe
+          if-no-files-found: error
+
+  android:
+    name: Android apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: 安装 SDK 组件
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: 编译 Android 版
+        shell: pwsh
+        run: ./android/build.ps1
+
+      - name: 校验产物
+        run: |
+          ls -lh dist/
+          test -f dist/kugou-cover.apk
+          "$(stat -c%s dist/kugou-cover.apk)" | awk '{ if ($1 < 20000) exit 1 }'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: dist/*.apk
+          if-no-files-found: error
+
+  release:
+    name: 附加到 Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: 上传到 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -e
+          ls -R artifacts
+          shopt -s globstar nullglob
+          gh release upload "${GITHUB_REF_NAME}" artifacts/**/* --clobber

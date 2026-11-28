@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 先看使用说明
+    url: https://github.com/YunXiZheng/kugou-cover-tool#readme
+    about: 下载、用法、常见问题都在这里
+  - name: 下载最新版本
+    url: https://github.com/YunXiZheng/kugou-cover-tool/releases
+    about: Windows exe 与 Android apk

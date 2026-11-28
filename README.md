@@ -1,5 +1,12 @@
 # 酷狗封面提取工具
 
+[![Release](https://img.shields.io/github/v/release/YunXiZheng/kugou-cover-tool?color=3B6CF6)](https://github.com/YunXiZheng/kugou-cover-tool/releases)
+[![Downloads](https://img.shields.io/github/downloads/YunXiZheng/kugou-cover-tool/total?color=14804A)](https://github.com/YunXiZheng/kugou-cover-tool/releases)
+[![Build](https://github.com/YunXiZheng/kugou-cover-tool/actions/workflows/build.yml/badge.svg)](https://github.com/YunXiZheng/kugou-cover-tool/actions/workflows/build.yml)
+[![License](https://img.shields.io/github/license/YunXiZheng/kugou-cover-tool)](LICENSE)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-lightgrey)
+![Size](https://img.shields.io/badge/size-exe%2059KB%20%7C%20apk%2045KB-informational)
+
 从酷狗音乐分享链接里抓取歌曲封面，提供 **4096×4096 高清原图** 与 **1000×1000 标准图** 两种尺寸。
 
 - **Windows 桌面版**：单文件 exe，支持一次粘贴多条链接批量提取
@@ -11,9 +18,12 @@
 
 ## 界面
 
-Windows 版：
-
-![Windows 界面](docs/windows-ui.png)
+<table>
+<tr>
+<td align="center" width="55%"><img src="docs/windows-ui.png" alt="Windows 界面"><br><sub>Windows 版：支持一次粘贴多条链接</sub></td>
+<td align="center" width="45%"><img src="docs/android-ui.jpg" width="260" alt="Android 界面"><br><sub>Android 版：提取后一键存相册</sub></td>
+</tr>
+</table>
 
 ## 下载
 
@@ -86,7 +96,13 @@ http://imge.kugou.com/stdmusic/{size}/20250101/20250101191824353274.jpg
 3. 替换尺寸占位符，下载图片并校验 JPEG 头
 4. 按 4096 → 3000 → 2000 逐级降级（老资源可能没有 4096）
 
-## 自行编译
+## 自行编译与自动构建
+
+本项目发布的两个产物**都由 CI 从同一份源码编译**：推送到 `main` 或打 `v*` 标签时，GitHub Actions 会自动
+编译 Windows exe 与 Android apk（见 [.github/workflows/build.yml](.github/workflows/build.yml)），
+标签构建还会自动附加到对应的 Release。工作流状态可看 [Actions](https://github.com/YunXiZheng/kugou-cover-tool/actions)。
+
+手动编译见下。
 
 仓库不含编译产物，需要时按下面步骤构建。
 
@@ -152,6 +168,11 @@ exe 未做代码签名，SmartScreen 会拦一次。点「更多信息」→「�
 
 本工具仅读取酷狗公开分享页中已内嵌的封面地址，不涉及账号、付费内容或音频文件。
 封面版权归原作者及版权方所有，请仅用于个人收藏、歌单美化等合理用途，不要用于商业分发。
+
+## 反馈
+
+遇到问题或想提建议，请到 [Issues](https://github.com/YunXiZheng/kugou-cover-tool/issues/new/choose) 按模板提交，
+附上平台、版本、酷狗链接（会过期，请尽快）和日志，能大幅缩短定位时间。
 
 ## License
 

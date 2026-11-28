@@ -1,0 +1,70 @@
+name: 问题反馈
+description: 提取失败、程序崩溃、或结果不对
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。发帖前请先确认：
+        1. 链接是刚从酷狗 App「分享 → 复制链接」拿到的（分享链接有时效，过期会返回 Error 页）
+        2. 已看过 [README](https://github.com/YunXiZheng/kugou-cover-tool#readme) 里的常见问题
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台
+      options:
+        - Windows
+        - Android
+        - 两个平台都试过
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 工具版本
+      description: Release 里的版本号，例如 v1.0.0；Android 也可以在「设置 → 应用」里看到
+      placeholder: v1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: 系统版本
+      placeholder: Windows 11 23H2 / Android 12 (API 31)
+    validations:
+      required: true
+
+  - type: input
+    id: link
+    attributes:
+      label: 出问题的酷狗链接
+      description: 只贴 `chain=` 后面那串也可以。注意链接过期后就无法复现，请尽快提交
+      placeholder: chain=xxxxxxxxxxx
+
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 现象
+      description: 点了什么、看到什么、和预期差在哪
+      placeholder: 点「开始提取」后状态栏显示……
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志或报错信息
+      description: Android 请贴「运行日志」区域的内容；Windows 请贴状态栏或错误框里的文字。没有可以留空
+      render: text
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我使用的是 Release 里下载的版本，不是自己改过的
+        - label: 我已经试过重新分享拿新链接
