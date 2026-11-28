@@ -71,6 +71,25 @@ jobs:
           echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
           ls "$SDK/platforms" "$SDK/build-tools"
 
+      - name: 准备签名密钥
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KS_PASS_SECRET: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          KS_ALIAS_SECRET: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+        run: |
+          set -e
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            {
+              echo "KEYSTORE=$RUNNER_TEMP/release.keystore"
+              echo "KS_PASS=$KS_PASS_SECRET"
+              [ -n "$KS_ALIAS_SECRET" ] && echo "KS_ALIAS=$KS_ALIAS_SECRET"
+            } >> "$GITHUB_ENV"
+            echo "使用仓库 Secrets 里的固定签名密钥"
+          else
+            echo "::notice::未配置 ANDROID_KEYSTORE_BASE64，本次使用临时密钥签名（仅供测试，不能覆盖安装）"
+          fi
+
       - name: 编译 Android 版
         shell: pwsh
         run: ./android/build.ps1

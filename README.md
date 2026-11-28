@@ -104,6 +104,19 @@ http://imge.kugou.com/stdmusic/{size}/20250101/20250101191824353274.jpg
 
 手动编译见下。
 
+### 关于 APK 签名
+
+GitHub Actions 默认会用**临时密钥**给 APK 签名，这样每次构建的签名都不同，用户无法覆盖升级。
+要让它产出可发布的安装包，在仓库 `Settings → Secrets and variables → Actions` 添加：
+
+| Secret | 内容 |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | 你的 keystore 文件 base64 编码（`base64 -w0 release.keystore`） |
+| `ANDROID_KEYSTORE_PASS` | keystore 密码 |
+| `ANDROID_KEYSTORE_ALIAS` | 密钥别名（可选，默认 `kugou`） |
+
+没配置时工作流照样能跑，只是产物仅适合测试。
+
 仓库不含编译产物，需要时按下面步骤构建。
 
 ### Windows 版
